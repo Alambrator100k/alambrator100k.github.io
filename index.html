@@ -4,6 +4,7 @@
 <title>ALAMBRATOR | أيمن أبوزيد</title>
 <meta name="description" content="أيمن أبوزيد، مطوّر ومنشئ محتوى من برج العرب. أكتر من 40 مشروع ويب: منصات تعليمية وأدوات وذكاء بصري.">
 <meta property="og:title" content="ALAMBRATOR | أيمن أبوزيد"><meta property="og:url" content="https://alambrator100k.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23181818'/%3E%3Cpath d='M17 47 32 16l15 31' fill='none' stroke='%23ffc857' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23.5 38h17' stroke='%23ffc857' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -95,6 +96,59 @@ section{padding:96px 0}
 .end{text-align:center}.big{font-size:clamp(40px,9vw,112px);font-weight:700;direction:ltr;letter-spacing:.04em}
 .end .row{display:flex;gap:12px;justify-content:center;margin-top:32px;flex-wrap:wrap}
 footer{padding:32px 0;border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:14px}
+/* channel rail */
+.railWrap{position:relative;margin-top:36px}
+.railBox{position:relative}
+.rf{position:absolute;top:0;bottom:0;width:56px;z-index:3;pointer-events:none;opacity:0;transition:opacity .35s var(--ease)}
+.rf.l{left:0;background:linear-gradient(to right,var(--bg) 12%,rgba(0,0,0,0))}
+.rf.r{right:0;background:linear-gradient(to left,var(--bg) 12%,rgba(0,0,0,0))}
+.railWrap.canL .rf.l,.railWrap.canR .rf.r{opacity:1}
+.rail{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;cursor:grab;touch-action:pan-x pan-y;padding:2px 0 6px}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.rail.drag .vc{pointer-events:none}
+.rail:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:18px}
+.vtrack{display:flex;gap:16px}
+.vc{flex:0 0 clamp(200px,calc((100% - 32px)/3.5),336px);scroll-snap-align:start;display:flex;flex-direction:column;gap:12px;background:none;border:0;padding:0;margin:0;text-align:start;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vt{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--s2)}
+.vt img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.01);filter:saturate(.9) brightness(.86);transition:transform .7s var(--ease),filter .5s var(--ease)}
+.vt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.5));transition:opacity .5s var(--ease)}
+.vc:hover .vt img,.vc:focus-visible .vt img{transform:scale(1.055);filter:saturate(1) brightness(1)}
+.vc:hover .vt::after,.vc:focus-visible .vt::after{opacity:.5}
+.vtag{position:absolute;top:10px;inset-inline-start:10px;z-index:2;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:12px;line-height:1.7;letter-spacing:.01em;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.vp{position:absolute;inset:0;z-index:2;display:grid;place-items:center}
+.vp span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.42);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transform:scale(.84);transition:transform .5s var(--ease),background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.vp svg{transform:translateX(1px)}
+.vc:hover .vp span,.vc:focus-visible .vp span{transform:scale(1);background:#fff;color:#000;border-color:#fff}
+.vh{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:600;line-height:1.6;margin:0}
+.vm{color:var(--mut);font-size:13px;line-height:1.6;margin:0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.vc.cur .vt{border-color:rgba(255,200,87,.38)}
+.vc:hover .vh{color:#fff}
+.railBar{display:flex;align-items:center;gap:20px;margin-top:22px}
+.prog{position:relative;flex:1;height:2px;border-radius:2px;background:var(--line);overflow:hidden}
+.prog i{position:absolute;inset:0;display:block;background:var(--gold);transform:scaleX(0);transform-origin:right center}
+.prog.run i{animation:progfill var(--d,5200ms) linear forwards}
+@keyframes progfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.railBtns{display:flex;gap:8px}
+.railBtns button{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:#fff;cursor:pointer;transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.railBtns button:hover{background:#fff;color:#000;border-color:#fff}
+.vfoot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.vfoot .ch{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:14px}
+.vfoot .ch b{color:#fff;font-weight:600}
+.vfoot .ch span{letter-spacing:.04em}
+/* video lightbox */
+.lb{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
+.lb.o{opacity:1;pointer-events:auto}
+.lbframe{width:min(1040px,100%);aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;transform:translateY(14px) scale(.99);transition:transform .5s var(--ease)}
+.lb.o .lbframe{transform:none}
+.lbframe iframe{width:100%;height:100%;border:0;display:block}
+.lbx{position:absolute;top:20px;inset-inline-end:20px;width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(255,255,255,.06);color:#fff;cursor:pointer;transition:background-color .3s var(--ease),color .3s var(--ease)}
+.lbx:hover{background:#fff;color:#000}
+@media(max-width:760px){
+.rail{margin-inline:-24px;padding-inline:24px;padding-block:2px 6px;scroll-padding-inline:24px}
+.vc{flex-basis:min(78vw,320px)}
+.railBar{gap:12px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:opacity .4s linear!important}.rv,.name span{opacity:1;transform:none}.beam{transform:translateX(-50%) scaleY(1)}.tag p span{color:#fff}}
 </style></head><body>
 <nav><a class="logo" href="#top">ALAM<b>BRATOR</b></a>
@@ -145,8 +199,12 @@ footer{padding:32px 0;border-top:1px solid var(--line);text-align:center;color:v
 <section id="channel"><div class="wrap">
 <div class="eyebrow rv">YOUTUBE</div><h2 class="t rv grad">قناتي على يوتيوب</h2>
 <p class="lead rv">سلسلة "حقيقة الهكر" ومحتوى تقني بالعربي: الأمن السيبراني ببساطة، ومعاها أدوات ومواقع نعملها من الصفر.</p>
-<div class="card rv" style="display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><small style="color:var(--gold);letter-spacing:.15em;direction:ltr;display:block">@alambrator_as</small><h3 style="font-size:24px">ALAMBRATOR على يوتيوب</h3><p style="color:var(--mut)">اشترك عشان توصلك الحلقات الجديدة أول بأول.</p></div>
-<a class="btn p" href="https://youtube.com/@alambrator_as" rel="noopener">اشترك في القناة</a></div>
+<div class="railWrap rv">
+<div class="railBox"><div class="rail" id="rail" tabindex="0" role="region" aria-label="فيديوهات القناة"></div><i class="rf l" aria-hidden="true"></i><i class="rf r" aria-hidden="true"></i></div>
+<div class="railBar"><div class="prog" id="prog"><i></i></div>
+<div class="railBtns"><button id="vPrev" type="button" aria-label="الفيديو السابق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button id="vNext" type="button" aria-label="الفيديو التالي"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+</div></div>
+<div class="vfoot rv"><div class="ch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.6v4.8l4.2-2.4z" fill="currentColor" stroke="none"/></svg><div><b>المبرمج الامني</b> <span dir="ltr">@alambrator_as</span></div></div><a class="btn p" href="https://youtube.com/@alambrator_as" rel="noopener">اشترك في القناة</a></div>
 </div></section>
 
 <section id="contact" class="end"><div class="wrap">
@@ -155,6 +213,7 @@ footer{padding:32px 0;border-top:1px solid var(--line);text-align:center;color:v
 <div class="row rv"><a class="btn p" href="https://github.com/Alambrator100k">تابعني على GitHub</a><a class="btn g" href="https://youtube.com/@alambrator_as">يوتيوب</a></div>
 </div></section>
 <footer><div class="wrap">ALAMBRATOR، أيمن أبوزيد، برج العرب، مصر</div></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="مشغل الفيديو" aria-hidden="true"><button class="lbx" id="lbx" type="button" aria-label="إغلاق"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="lbframe" id="lbframe"></div></div>
 <script>
 const P=[
 ["For-technology-","منصة برج العرب التكنولوجية","سبع مواد دراسية في مكان واحد: شرح، اختبارات ومتابعة تقدم.","study"],
@@ -235,4 +294,45 @@ new IntersectionObserver(e=>run=e[0].isIntersecting).observe(cv);
 // glow parallax via transform, rAF throttled
 const gl=document.getElementById('glow');let tk=false;
 addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{gl.style.transform=`translateY(${scrollY*.25}px)`;tk=false})},{passive:true});
+// channel rail: drag-to-swipe + auto-advance
+const V=[{"id":"Ua6_tuvgSKQ","k":"حلقة 10","t":"رمز QR ممكن يسرقك؟","m":"حقيقة الهكر · 4 ديسمبر"},{"id":"HZJ7Y9XTDOw","k":"حلقة 9","t":"التطبيق اللي اختفى","m":"حقيقة الهكر · 4 ديسمبر"},{"id":"cgXqROfZX5c","k":"حلقة 8","t":"صلاحيات التطبيقات","m":"حقيقة الهكر · 4 ديسمبر"},{"id":"FerMDwgHpK8","k":"حلقة 7","t":"إزاي تقرا اللينك","m":"حقيقة الهكر · 4 ديسمبر"},{"id":"SAXZFUsxZhM","k":"حلقة 6","t":"التحقق بخطوتين","m":"حقيقة الهكر · 4 ديسمبر"},{"id":"u49QhxGIGgk","k":"حلقة 5","t":"كلمات السر","m":"حقيقة الهكر · 4 ديسمبر"},{"id":"QQPbQTEiYy0","k":"حلقة 4","t":"تطبيقات من بره المتجر","m":"حقيقة الهكر · 3 ديسمبر"},{"id":"F0akxUcLNQs","k":"حلقة 3","t":"الهندسة الاجتماعية","m":"حقيقة الهكر · 3 ديسمبر"},{"id":"vXmexYwXMgY","k":"","t":"كاشف الصور","m":"اعرف كل البيانات المخفية في صورتك · 3 ديسمبر"},{"id":"gMAVQ7lvBYI","k":"","t":"VisionVerse Pro","m":"كاميرا ذكية بتكشف وتحمي وتصوّر · 3 ديسمبر"},{"id":"MD4HMa0Qk5E","k":"","t":"النصوص المميز","m":"19 أداة عربية في مكان واحد · 3 ديسمبر"},{"id":"8eUGfkRS7IA","k":"","t":"Web2App Studio","m":"حوّل أي موقع إلى تطبيق حقيقي · 3 ديسمبر"},{"id":"qwhM-7jONuY","k":"","t":"مكتبة المشاريع","m":"48 مشروع في مكان واحد · 3 ديسمبر"},{"id":"qNXE1Czg_Zk","k":"","t":"تعلم الإنجليزية للمبرمجين","m":"دروس وألعاب وخطة يومية · 3 ديسمبر"},{"id":"xN9tqVW7DDo","k":"","t":"محرر الأكواد الإبداعي","m":"اكتب وشغّل موقعك من المتصفح · 3 ديسمبر"}];
+const rail=document.getElementById('rail'),prog=document.getElementById('prog'),pfill=prog.firstElementChild;
+const rtl=document.documentElement.getAttribute('dir')==='rtl',rm=matchMedia('(prefers-reduced-motion:reduce)');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PLAY='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.1 6.6c0-.9 1-1.4 1.7-.9l7.3 4.9c.7.5.7 1.5 0 2l-7.3 4.9c-.7.5-1.7 0-1.7-.9z"/></svg>';
+rail.innerHTML='<div class="vtrack">'+V.map((v,i)=>'<button class="vc" type="button" data-i="'+i+'" aria-label="تشغيل الفيديو: '+esc(v.t)+'"><span class="vt"><img src="https://i.ytimg.com/vi/'+v.id+'/mqdefault.jpg" srcset="https://i.ytimg.com/vi/'+v.id+'/mqdefault.jpg 1x, https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg 2x" alt="" width="320" height="180" loading="lazy" decoding="async">'+(v.k?'<span class="vtag">'+v.k+'</span>':'')+'<span class="vp"><span>'+PLAY+'</span></span></span><span class="vh">'+esc(v.t)+'</span><span class="vm">'+esc(v.m)+'</span></button>').join('')+'</div>';
+const cards=[...rail.querySelectorAll('.vc')];
+const D=5200;let vis=false,held=false,t=null,down=false,sx=0,sl=0,moved=false,guard=false;
+const near=()=>{const r=rail.getBoundingClientRect(),edge=rtl?r.right:r.left;let b=0,bd=1e9;cards.forEach((c,i)=>{const q=c.getBoundingClientRect(),d=Math.abs((rtl?q.right:q.left)-edge);if(d<bd){bd=d;b=i}});return b};
+const goTo=i=>{const n=(i+V.length)%V.length;cards[n].scrollIntoView({behavior:rm.matches?'auto':'smooth',inline:'start',block:'nearest'})};
+function schedule(){clearTimeout(t);if(rm.matches||!vis||held){pfill.style.animationPlayState='paused';return}prog.classList.remove('run');void prog.offsetWidth;prog.style.setProperty('--d',D+'ms');prog.classList.add('run');pfill.style.animationPlayState='running';t=setTimeout(()=>{goTo(near()+1);schedule()},D)}
+const hold=o=>{held=o;schedule()};
+let lastCur=-1,raf=0;
+const markCur=()=>{const i=near();if(i===lastCur)return;if(lastCur>=0)cards[lastCur].classList.remove('cur');cards[i].classList.add('cur');lastCur=i};
+const edge=()=>{const max=rail.scrollWidth-rail.clientWidth,sl=rail.scrollLeft,start=rtl?Math.abs(sl):sl;
+ wrap.classList.toggle('canR',start>4);wrap.classList.toggle('canL',start<max-4)};
+rail.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;markCur();edge()})},{passive:true});
+addEventListener('resize',()=>{raf=0;edge()},{passive:true});
+markCur();
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;schedule()},{threshold:.2}).observe(document.getElementById('channel'));
+const wrap=rail.closest('.railWrap');
+edge();
+wrap.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold(true)});
+wrap.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hold(false)});
+wrap.addEventListener('focusin',()=>hold(true));wrap.addEventListener('focusout',()=>hold(false));
+rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;sx=e.clientX;sl=rail.scrollLeft;rail.classList.add('drag');try{rail.setPointerCapture(e.pointerId)}catch(_){}});
+rail.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>4)moved=true;rail.scrollLeft=rtl?sl+dx:sl-dx});
+const drop=e=>{if(!down)return;down=false;rail.classList.remove('drag');try{rail.releasePointerCapture(e.pointerId)}catch(_){}if(moved){guard=true;goTo(near());setTimeout(()=>{guard=false},120)}};
+rail.addEventListener('pointerup',drop);rail.addEventListener('pointercancel',()=>{down=false;rail.classList.remove('drag')});
+rail.addEventListener('click',e=>{const c=e.target.closest('.vc');if(!c||guard)return;openLB(+c.dataset.i)});
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();goTo(near()+1);schedule()}else if(e.key==='ArrowRight'){e.preventDefault();goTo(near()-1);schedule()}});
+document.getElementById('vNext').onclick=()=>{goTo(near()+1);schedule()};
+document.getElementById('vPrev').onclick=()=>{goTo(near()-1);schedule()};
+const lb=document.getElementById('lb'),lbf=document.getElementById('lbframe'),lbx=document.getElementById('lbx');let lf=null;
+function openLB(i){const v=V[i];if(!v)return;lf=document.activeElement;lbf.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1&hl=ar" title="'+esc(v.t)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';lb.classList.add('o');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';hold(true);lbx.focus()}
+function closeLB(){lbf.innerHTML='';lb.classList.remove('o');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';hold(false);if(lf&&lf.focus)lf.focus()}
+lbx.onclick=closeLB;lb.addEventListener('click',e=>{if(e.target===lb)closeLB()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('o'))closeLB()});
+document.addEventListener('visibilitychange',()=>hold(document.hidden));
+schedule();
 </script></body></html>
