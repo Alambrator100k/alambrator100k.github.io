@@ -150,6 +150,27 @@ footer{padding:32px 0;border-top:1px solid var(--line);text-align:center;color:v
 .railBar{gap:12px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:opacity .4s linear!important}.rv,.name span{opacity:1;transform:none}.beam{transform:translateX(-50%) scaleY(1)}.tag p span{color:#fff}}
+
+/* projects carousel */
+.pcw{position:relative;margin-top:8px}
+.prl{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;cursor:grab;touch-action:pan-x pan-y;padding:2px 0 8px}
+.prl::-webkit-scrollbar{display:none}
+.prl.drag{cursor:grabbing;scroll-snap-type:none}.prl.drag a{pointer-events:none}
+.prl:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:18px}
+.ptk{display:flex;gap:16px}
+.pk{flex:0 0 clamp(280px,calc((100% - 16px)/2.15),560px);scroll-snap-align:start;position:relative;display:flex;flex-direction:column;gap:14px;min-height:320px;padding:34px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 100% 0,hsla(var(--h),70%,55%,.16),transparent 60%),var(--s1);transition:border-color .4s var(--ease),transform .5s var(--ease)}
+.pk:hover{border-color:hsla(var(--h),70%,62%,.55);transform:translateY(-4px)}
+.pk.cur{border-color:rgba(255,200,87,.38)}
+.pk .pn{position:absolute;bottom:-18px;inset-inline-start:22px;font-size:120px;font-weight:700;line-height:1;letter-spacing:-.04em;color:rgba(255,255,255,.045);direction:ltr;pointer-events:none;user-select:none}
+.pk .pt{align-self:flex-start;padding:4px 14px;border-radius:999px;font-size:13px;color:hsl(var(--h),80%,72%);background:hsla(var(--h),70%,55%,.14);border:1px solid hsla(var(--h),70%,60%,.3)}
+.pk h4{font-size:clamp(22px,2.6vw,30px);line-height:1.35;position:relative}
+.pk p{color:var(--mut);font-size:16px;line-height:1.8;flex:1;position:relative}
+.pk .links{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:2}
+.pk .links a{padding:10px 20px;border-radius:12px;font-size:15px;font-weight:600;border:1px solid var(--line);transition:background-color .3s var(--ease),color .3s var(--ease)}
+.pk .links a:first-child{background:#fff;color:#000;border-color:#fff}
+.pk .links a:hover{background:var(--gold);color:#000;border-color:var(--gold)}
+.pempty{padding:48px 0;color:var(--mut)}
+@media(max-width:760px){.prl{margin-inline:-24px;padding-inline:24px;scroll-padding-inline:24px}.pk{flex-basis:min(84vw,380px);min-height:290px;padding:26px}}
 </style></head><body>
 <nav><a class="logo" href="#top">ALAM<b>BRATOR</b></a>
 <ul><li><a href="#story">الرحلة</a></li><li><a href="#featured">الأبرز</a></li><li><a href="#projects">المشاريع</a></li><li><a href="#channel">القناة</a></li><li><a href="#contact">تواصل</a></li></ul>
@@ -192,7 +213,9 @@ footer{padding:32px 0;border-top:1px solid var(--line);text-align:center;color:v
 <p class="lead rv">مجمّعة بالفكرة. كل مشروع له لايف ديمو وكود على GitHub.</p>
 <div class="tools" id="chips"></div>
 <input class="search" id="q" placeholder="ابحث عن مشروع" aria-label="بحث">
-<div class="pg" id="pg"></div>
+<div class="railWrap pcw"><div class="railBox"><div class="prl" id="pg" tabindex="0" role="region" aria-label="المشاريع"></div><i class="rf l" aria-hidden="true"></i><i class="rf r" aria-hidden="true"></i></div>
+<div class="railBar"><div class="prog" id="pprog"><i></i></div>
+<div class="railBtns"><button id="pPrev" type="button" aria-label="المشروع السابق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button id="pNext" type="button" aria-label="المشروع التالي"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div></div></div>
 <p class="note">مشاريع الأمن عندي للتعليم والتوعية فقط وببيانات وهمية. الحماية ببساطة: حمّل من المتاجر الرسمية وراجع الصلاحيات.</p>
 </div></section>
 
@@ -266,7 +289,7 @@ const nm=document.getElementById('nm');"ALAMBRATOR".split('').forEach((c,i)=>{co
 document.getElementById('feat').innerHTML=F.map((f,i)=>`<div class="fc rv"><div class="ic">${f[1]}</div><h3>${f[2]}</h3><p>${f[3]}</p><div class="links"><a href="${L(f[0])}">لايف ديمو</a><a href="${G(f[0])}">الكود</a></div></div>`).join('');
 let cur='all';const pg=document.getElementById('pg'),q=document.getElementById('q'),chips=document.getElementById('chips');
 chips.innerHTML=Object.keys(C).map(k=>`<button class="chip${k=='all'?' on':''}" data-k="${k}">${C[k]}</button>`).join('');
-function draw(){const t=q.value.trim().toLowerCase();pg.innerHTML=P.filter(p=>(cur=='all'||p[3]==cur)&&(!t||(p[1]+p[2]+p[0]).toLowerCase().includes(t))).map(p=>`<div class="pc"><h4>${p[1]}</h4><p>${p[2]}</p><div class="links"><a href="${L(p[0])}">لايف ديمو</a><a href="${G(p[0])}">الكود</a></div></div>`).join('')}
+function draw(){window.pDraw&&window.pDraw()}
 chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;chips.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c==b));draw()};q.oninput=draw;draw();
 // tagline words
 const tg=document.getElementById('tg');tg.innerHTML=tg.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
@@ -335,4 +358,38 @@ lbx.onclick=closeLB;lb.addEventListener('click',e=>{if(e.target===lb)closeLB()})
 addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('o'))closeLB()});
 document.addEventListener('visibilitychange',()=>hold(document.hidden));
 schedule();
+// projects carousel
+(function(){
+const rl=document.getElementById('pg'),pw=rl.closest('.pcw'),pp=document.getElementById('pprog'),pf=pp.firstElementChild;
+const rt=document.documentElement.getAttribute('dir')==='rtl',rmq=matchMedia('(prefers-reduced-motion:reduce)');
+const HUE={study:210,me:45,tools:160,vision:280,apps:25,sec:350};
+const D2=4800;let cs=[],vs=false,hd=false,tm=null,dn=false,x0=0,s0=0,mv=false,gd=false,rf=0,lc=-1;
+window.pDraw=function(){const t=q.value.trim().toLowerCase();
+ const list=P.filter(p=>(cur=='all'||p[3]==cur)&&(!t||(p[1]+p[2]+p[0]).toLowerCase().includes(t)));
+ rl.scrollLeft=0;lc=-1;
+ rl.innerHTML=list.length?'<div class="ptk">'+list.map((p,i)=>`<div class="pk" style="--h:${HUE[p[3]]||45}"><span class="pt">${C[p[3]]||''}</span><h4>${p[1]}</h4><p>${p[2]}</p><div class="links"><a href="${L(p[0])}">لايف ديمو</a><a href="${G(p[0])}">الكود</a></div><span class="pn" aria-hidden="true">${String(i+1).padStart(2,'0')}</span></div>`).join('')+'</div>':'<div class="pempty">مفيش مشروع بالاسم ده.</div>';
+ cs=[...rl.querySelectorAll('.pk')];mark();edge();sched()};
+const near=()=>{const r=rl.getBoundingClientRect(),e=rt?r.right:r.left;let b=0,bd=1e9;cs.forEach((c,i)=>{const k=c.getBoundingClientRect(),d=Math.abs((rt?k.right:k.left)-e);if(d<bd){bd=d;b=i}});return b};
+const go=i=>{if(!cs.length)return;const n=(i+cs.length)%cs.length;cs[n].scrollIntoView({behavior:rmq.matches?'auto':'smooth',inline:'start',block:'nearest'})};
+function sched(){clearTimeout(tm);if(rmq.matches||!vs||hd||cs.length<2){pf.style.animationPlayState='paused';return}pp.classList.remove('run');void pp.offsetWidth;pp.style.setProperty('--d',D2+'ms');pp.classList.add('run');pf.style.animationPlayState='running';tm=setTimeout(()=>{go(near()+1);sched()},D2)}
+const hold=o=>{hd=o;sched()};
+function mark(){if(!cs.length)return;const i=near();if(i===lc)return;if(lc>=0&&cs[lc])cs[lc].classList.remove('cur');cs[i].classList.add('cur');lc=i}
+function edge(){const max=rl.scrollWidth-rl.clientWidth,st=rt?Math.abs(rl.scrollLeft):rl.scrollLeft;pw.classList.toggle('canR',st>4);pw.classList.toggle('canL',st<max-4)}
+rl.addEventListener('scroll',()=>{if(rf)return;rf=requestAnimationFrame(()=>{rf=0;mark();edge()})},{passive:true});
+addEventListener('resize',edge,{passive:true});
+new IntersectionObserver(e=>{vs=e[0].isIntersecting;sched()},{threshold:.25}).observe(rl);
+pw.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold(true)});
+pw.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hold(false)});
+pw.addEventListener('focusin',()=>hold(true));pw.addEventListener('focusout',()=>hold(false));
+rl.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;dn=true;mv=false;x0=e.clientX;s0=rl.scrollLeft;rl.classList.add('drag');try{rl.setPointerCapture(e.pointerId)}catch(_){}});
+rl.addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-x0;if(Math.abs(dx)>4)mv=true;rl.scrollLeft=rt?s0+dx:s0-dx});
+const up=e=>{if(!dn)return;dn=false;rl.classList.remove('drag');try{rl.releasePointerCapture(e.pointerId)}catch(_){}if(mv){gd=true;go(near());setTimeout(()=>{gd=false},120)}};
+rl.addEventListener('pointerup',up);rl.addEventListener('pointercancel',()=>{dn=false;rl.classList.remove('drag')});
+rl.addEventListener('click',e=>{if(gd){e.preventDefault();e.stopPropagation()}},true);
+rl.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(near()+1);sched()}else if(e.key==='ArrowRight'){e.preventDefault();go(near()-1);sched()}});
+document.getElementById('pNext').onclick=()=>{go(near()+1);sched()};
+document.getElementById('pPrev').onclick=()=>{go(near()-1);sched()};
+document.addEventListener('visibilitychange',()=>hold(document.hidden));
+window.pDraw();
+})();
 </script></body></html>
